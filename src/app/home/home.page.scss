@@ -1,0 +1,185 @@
+ion-content {
+  --background: linear-gradient(180deg, #118eea 0%, #f0f4ff 45%);
+}
+
+.header {
+  padding: 50px 20px 20px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+
+  .app-name {
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+  .header-icons {
+    display: flex;
+    gap: 15px;
+
+    .icon-btn {
+      font-size: 22px;
+      cursor: pointer;
+    }
+  }
+}
+
+.saldo-card {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px 20px;
+  margin: 0 20px 20px 20px;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+  text-align: center;
+
+  h2 {
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+  }
+
+  .nominal {
+    font-size: 36px;
+    font-weight: 800;
+    color: #118eea;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+  }
+
+  .saldo-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+}
+
+.menu-grid {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 15px;
+  margin-bottom: 20px;
+
+  .menu-item {
+    text-align: center;
+
+    .icon-box {
+      background: white;
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 6px auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      font-size: 22px;
+    }
+
+    span {
+      font-size: 11px;
+      font-weight: 500;
+      color: #444;
+    }
+  }
+}
+
+.history-section {
+  padding: 0 20px 120px 20px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 12px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #bbb;
+
+    p {
+      margin: 4px 0;
+      font-size: 14px;
+    }
+  }
+
+  .history-item {
+    background: white;
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .history-icon {
+        font-size: 22px;
+      }
+
+      .history-detail {
+        .history-merchant {
+          font-size: 14px;
+          font-weight: 600;
+          color: #333;
+          margin: 0 0 2px 0;
+        }
+
+        .history-time {
+          font-size: 11px;
+          color: #999;
+          margin: 0;
+        }
+      }
+    }
+
+    .history-amount {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e53e3e;
+    }
+  }
+}
+
+.scan-container {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 999;
+
+  .scan-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #118eea, #0066cc);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 25px rgba(17, 142, 234, 0.5);
+    margin: 0 auto;
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  .scan-label {
+    font-size: 11px;
+    color: #666;
+    margin: 5px 0 0 0;
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,94 @@
+<ion-content [fullscreen]="true">
+
+  <!-- Hidden canvas untuk proses jsQR -->
+  <canvas #hiddenCanvas style="display:none;"></canvas>
+
+  <!-- Hidden file input untuk pilih gambar -->
+  <input
+    #fileInput
+    type="file"
+    accept="image/*"
+    style="display:none;"
+    (change)="onFileSelected($event)">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="app-name">💙 DanaKilat</div>
+    <div class="header-icons">
+      <span class="icon-btn" (click)="goToMerchant()">🏪</span>
+      <span class="icon-btn" (click)="resetData()">🔄</span>
+    </div>
+  </div>
+
+  <!-- Kartu Saldo -->
+  <div class="saldo-card">
+    <h2>SALDO AKTIF</h2>
+    <div class="nominal">Rp {{ saldo | number:'1.0-0' }}</div>
+    <div class="saldo-buttons">
+      <ion-button size="small" shape="round" fill="outline">
+        + Isi Saldo
+      </ion-button>
+      <ion-button size="small" shape="round" fill="outline">
+        Kirim
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Menu Grid -->
+  <div class="menu-grid">
+    <div class="menu-item">
+      <div class="icon-box">⚡</div>
+      <span>Pulsa</span>
+    </div>
+    <div class="menu-item">
+      <div class="icon-box">💧</div>
+      <span>Air</span>
+    </div>
+    <div class="menu-item">
+      <div class="icon-box">🎮</div>
+      <span>Games</span>
+    </div>
+    <div class="menu-item">
+      <div class="icon-box">📱</div>
+      <span>Lainnya</span>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="history-section">
+    <h3>Transaksi Terbaru</h3>
+
+    <div class="empty-state" *ngIf="history.length === 0">
+      <div style="font-size: 48px;">🧾</div>
+      <p>Belum ada transaksi</p>
+      <p style="font-size: 12px; color: #aaa;">Scan QR Code untuk mulai transaksi</p>
+    </div>
+
+    <div class="history-item" *ngFor="let item of history">
+      <div class="history-left">
+        <div class="history-icon">⬆️</div>
+        <div class="history-detail">
+          <p class="history-merchant">{{ item.merchant }}</p>
+          <p class="history-time">{{ item.waktu }}</p>
+        </div>
+      </div>
+      <div class="history-amount">-Rp {{ item.nominal | number:'1.0-0' }}</div>
+    </div>
+  </div>
+
+  <!-- Tombol Scan -->
+  <div class="scan-container">
+
+    <!-- Loading indicator saat scanning -->
+    <div class="scanning-indicator" *ngIf="isScanning">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Membaca QR...</p>
+    </div>
+
+    <button class="scan-btn" (click)="scanQR()" [disabled]="isScanning">
+      <span style="font-size: 28px;">{{ isScanning ? '⏳' : '📷' }}</span>
+    </button>
+    <p class="scan-label">Scan QRIS</p>
+  </div>
+
+</ion-content>

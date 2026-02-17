@@ -1,0 +1,106 @@
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Kembali"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Generate QRIS</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="merchant-bg">
+  <div class="container">
+
+    <!-- FORM CARD -->
+    <div class="form-card" [class.hidden]="sudahGenerate">
+      <div class="card-header">
+        <div class="store-icon">🏪</div>
+        <h2>Buat QRIS</h2>
+        <p>Isi data untuk generate QR Code pembayaran</p>
+      </div>
+
+      <div class="input-group">
+        <label>Nama Merchant</label>
+        <ion-item lines="none" class="input-item">
+          <ion-input
+            [(ngModel)]="merchantName"
+            placeholder="Contoh: Bakso Pak Kumis"
+            type="text">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="input-group">
+        <label>Nominal Pembayaran (Rp)</label>
+        <ion-item lines="none" class="input-item">
+          <ion-input
+            [(ngModel)]="nominal"
+            placeholder="Contoh: 25000"
+            type="number">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="preview" *ngIf="nominal && nominal > 0">
+        <span>Total: <strong>Rp {{ nominal | number:'1.0-0' }}</strong></span>
+      </div>
+
+      <ion-button
+        expand="block"
+        shape="round"
+        color="success"
+        (click)="generateQR()"
+        [disabled]="!merchantName || !nominal">
+        <ion-icon name="qr-code-outline" slot="start"></ion-icon>
+        Generate QR Code
+      </ion-button>
+    </div>
+
+    <!-- QR RESULT CARD -->
+    <!-- ✅ SATU canvas saja, selalu ada, dikontrol visibility -->
+    <div class="qr-result" [class.hidden]="!sudahGenerate">
+
+      <div class="result-header">
+        <div class="store-icon-sm">🏪</div>
+        <h3>{{ merchantName }}</h3>
+        <p class="qr-amount">Rp {{ nominal | number:'1.0-0' }}</p>
+      </div>
+
+      <div class="qr-wrapper">
+        <div class="qr-frame">
+          <div class="qr-corner tl"></div>
+          <div class="qr-corner tr"></div>
+          <div class="qr-corner bl"></div>
+          <div class="qr-corner br"></div>
+          <!-- ✅ HANYA SATU #qrCanvas di seluruh file -->
+          <canvas #qrCanvas></canvas>
+        </div>
+        <p class="qr-hint">Scan QR ini untuk bayar</p>
+      </div>
+
+      <div class="action-buttons">
+        <button class="action-btn download-btn" (click)="downloadQR()">
+          <span class="btn-icon">⬇️</span>
+          <span class="btn-label">Download</span>
+        </button>
+        <button class="action-btn copy-btn" (click)="salinDataQR()">
+          <span class="btn-icon">📋</span>
+          <span class="btn-label">Salin Data</span>
+        </button>
+        <button class="action-btn reset-btn" (click)="resetForm()">
+          <span class="btn-icon">🔄</span>
+          <span class="btn-label">Buat Baru</span>
+        </button>
+      </div>
+
+      <div class="info-box">
+        <p>💡 <strong>Cara pakai:</strong></p>
+        <p>1. Download atau salin data QR ini</p>
+        <p>2. Buka halaman <strong>DanaKilat</strong></p>
+        <p>3. Klik tombol Scan → pilih metode</p>
+        <p>4. Bayar! ✅</p>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

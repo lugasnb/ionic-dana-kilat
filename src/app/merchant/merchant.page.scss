@@ -1,0 +1,243 @@
+ion-content.merchant-bg {
+  --background: linear-gradient(180deg, #10b981 0%, #f0fff8 45%);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.container {
+  padding: 20px;
+  padding-bottom: 50px;
+}
+
+// ==================
+// FORM CARD
+// ==================
+.form-card {
+  background: white;
+  border-radius: 24px;
+  padding: 28px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  .card-header {
+    text-align: center;
+    margin-bottom: 25px;
+
+    .store-icon {
+      font-size: 54px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin: 0 0 6px 0;
+    }
+
+    p {
+      font-size: 13px;
+      color: #999;
+      margin: 0;
+    }
+  }
+
+  .input-group {
+    margin-bottom: 15px;
+
+    label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #555;
+      display: block;
+      margin-bottom: 6px;
+      padding-left: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-item {
+      background: #f5f5f5;
+      border-radius: 14px;
+      --padding-start: 16px;
+      --min-height: 52px;
+      --color: #333;
+    }
+  }
+
+  .preview {
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    border-radius: 12px;
+    padding: 12px 16px;
+    text-align: center;
+    margin-bottom: 18px;
+    color: #10b981;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid #a7f3d0;
+  }
+}
+
+// ==================
+// QR RESULT CARD
+// ==================
+.qr-result {
+  background: white;
+  border-radius: 24px;
+  padding: 25px 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  .result-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #e5e7eb;
+
+    .store-icon-sm {
+      font-size: 36px;
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1a1a1a;
+      margin: 0 0 6px 0;
+    }
+
+    .qr-amount {
+      font-size: 28px;
+      font-weight: 800;
+      color: #10b981;
+      margin: 0;
+    }
+  }
+
+  // Frame QR dengan sudut dekorasi
+  .qr-wrapper {
+    text-align: center;
+    margin-bottom: 25px;
+
+    .qr-frame {
+      position: relative;
+      display: inline-block;
+      padding: 15px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+      canvas {
+        display: block;
+        border-radius: 8px;
+      }
+
+      // Sudut dekorasi
+      .qr-corner {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-color: #10b981;
+        border-style: solid;
+
+        &.tl {
+          top: 5px; left: 5px;
+          border-width: 3px 0 0 3px;
+          border-radius: 4px 0 0 0;
+        }
+        &.tr {
+          top: 5px; right: 5px;
+          border-width: 3px 3px 0 0;
+          border-radius: 0 4px 0 0;
+        }
+        &.bl {
+          bottom: 5px; left: 5px;
+          border-width: 0 0 3px 3px;
+          border-radius: 0 0 0 4px;
+        }
+        &.br {
+          bottom: 5px; right: 5px;
+          border-width: 0 3px 3px 0;
+          border-radius: 0 0 4px 0;
+        }
+      }
+    }
+
+    .qr-hint {
+      font-size: 12px;
+      color: #aaa;
+      margin: 10px 0 0 0;
+    }
+  }
+
+  // Tombol aksi bawah
+  .action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    .action-btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      transition: transform 0.15s, opacity 0.15s;
+
+      &:active {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+
+      .btn-icon {
+        font-size: 22px;
+      }
+
+      .btn-label {
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      &.download-btn {
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: white;
+      }
+
+      &.copy-btn {
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: white;
+      }
+
+      &.reset-btn {
+        background: #f3f4f6;
+        color: #666;
+      }
+    }
+  }
+
+  // Info box cara pakai
+  .info-box {
+    background: #f0fdf4;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid #bbf7d0;
+
+    p {
+      font-size: 13px;
+      color: #555;
+      margin: 4px 0;
+      line-height: 1.6;
+    }
+
+    p:first-child {
+      font-size: 13px;
+      color: #10b981;
+      margin-bottom: 8px;
+    }
+  }
+}
